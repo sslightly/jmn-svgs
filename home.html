@@ -1,0 +1,172 @@
+<html><head>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Verdana', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #eeaeca 0%, #94bbe9 100%);
+      overflow: hidden;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 190px;
+      max-width: 60vw;
+      height: auto;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.12));
+      transition: transform 0.7s ease;
+    }
+
+    .logo:hover {
+      transform: translateY(-4px) scale(1.07);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.4);
+    }
+    h1:hover {
+      transform: translateY(-4px) scale(1.07);
+    }
+
+    /* Search Bar Container */
+    form {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      width: 100%;
+      max-width: 540px;
+      height: 54px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px 0 22px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+      transition: all 0.25s ease;
+    }
+
+    form:focus-within {
+      background: rgba(15, 23, 42, 0.95);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.3), 0 0 0 4px rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    input {
+      all: unset;
+      flex: 1;
+      font-size: 16px;
+      color: #ffffff;
+      text-align: left;
+      height: 100%;
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    input::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+    }
+
+    button {
+      all: unset;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .material-symbols-outlined {
+      font-size: 22px;
+      user-select: none;
+    }
+
+    /* Flag Counter Styling */
+    .flag-counter-container {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <img src="https://cdn.jsdelivr.net/gh/sslightly/jmn-svgs/jmn_logo_2.png" alt="Logo" class="logo">
+    <h1>Justin's Math Network</h1>
+
+    <form role="search" id="form">
+      <input type="search" id="query" name="q" placeholder="Search" autocomplete="off" required="">
+      <button type="submit" aria-label="Search">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+    </form>
+  </main>
+
+  <!-- Flag Counter Embedded Here -->
+  <div class="flag-counter-container">
+    <a href="https://flagcounter.me/kKI"><img src="https://flagcounter.me/kKI/" alt="Flag Counter" border="0"></a>
+  </div>
+
+  <script>
+    const form = document.getElementById('form');
+    const queryInput = document.getElementById('query');
+    const searchBaseUrl = 'https://sites.google.com/search/pearsite1?query=';
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const searchTerm = queryInput.value.trim();
+      if (!searchTerm) return;
+
+      const url = searchBaseUrl + encodeURIComponent(searchTerm);
+      const win = window.open(url, '_blank', 'noopener,noreferrer');
+      if (win) win.focus();
+    });
+  </script>
+    </body></html>
