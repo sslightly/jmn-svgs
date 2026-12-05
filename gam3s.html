@@ -1,5 +1,4 @@
-<!DOCTYPE html><html><head>
-    <style>
+<!DOCTYPE html><html><head><style>
         :root {
             --primary: #0099ff;
             --primary-dark: #0066cc;
@@ -7,7 +6,7 @@
             --secondary: #00d4aa;
             --text: #0f2942;
             --text-muted: #476885;
-            --bg-gradient: radial-gradient(circle at 15% 15%, #e0f7ff 0%, #b8e8ff 35%, #d6f8e8 70%, #eef9ff 100%);
+            --bg-gradient: #e0f7ff;
             --glass-bg: rgba(255, 255, 255, 0.58);
             --glass-strong: rgba(255, 255, 255, 0.78);
             --glass-border: rgba(255, 255, 255, 0.85);
@@ -67,31 +66,7 @@
             transition: background 0.4s ease, color 0.3s ease;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-        }
-
-        /* Ambient Aero Light Orbs */
-        body::before, body::after {
-            content: '';
-            position: fixed;
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: -1;
-            filter: blur(60px);
-            opacity: 0.55;
-        }
-        body::before {
-            width: 420px;
-            height: 420px;
-            background: var(--primary);
-            top: -120px;
-            right: -80px;
-        }
-        body::after {
-            width: 360px;
-            height: 360px;
-            background: var(--secondary);
-            bottom: -100px;
-            left: -80px;
+            background: linear-gradient(to bottom, #0b0b2b, #1b2735 70%, #090a0f);
         }
 
         /* Floating Pill Header */
@@ -127,18 +102,6 @@
             background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 100%);
             pointer-events: none;
             border-radius: var(--radius-pill) var(--radius-pill) 50% 50%;
-        }
-
-        .logo {
-            font-size: 1.65rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: white;
-            text-shadow: 0 2px 8px rgba(0, 40, 90, 0.35);
-            user-select: none;
-            padding-left: 0.35rem;
-            position: relative;
-            z-index: 1;
         }
 
         .search-container {
@@ -395,13 +358,8 @@
             display: none;
             flex-direction: column;
             overflow: hidden;
-            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-        @keyframes popIn {
-            from { transform: scale(0.94); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
 
         .zone-header {
             background: linear-gradient(180deg, color-mix(in srgb, var(--primary) 88%, white), var(--primary-dark));
@@ -703,11 +661,105 @@
                 border-radius: var(--radius-card);
             }
         }
+        
+
+
+
+.stars {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  background: white;
+  box-shadow: 2vw 5vh 2px white, 10vw 8vh 2px white, 15vw 15vh 1px white,
+    22vw 22vh 1px white, 28vw 12vh 2px white, 32vw 32vh 1px white,
+    38vw 18vh 2px white, 42vw 35vh 1px white, 48vw 25vh 2px white,
+    53vw 42vh 1px white, 58vw 15vh 2px white, 63vw 38vh 1px white,
+    68vw 28vh 2px white, 73vw 45vh 1px white, 78vw 32vh 2px white,
+    83vw 48vh 1px white, 88vw 20vh 2px white, 93vw 52vh 1px white,
+    98vw 35vh 2px white, 5vw 60vh 1px white, 12vw 65vh 2px white,
+    18vw 72vh 1px white, 25vw 78vh 2px white, 30vw 85vh 1px white,
+    35vw 68vh 2px white, 40vw 82vh 1px white, 45vw 92vh 2px white,
+    50vw 75vh 1px white, 55vw 88vh 2px white, 60vw 95vh 1px white,
+    65vw 72vh 2px white, 70vw 85vh 1px white, 75vw 78vh 2px white,
+    80vw 92vh 1px white, 85vw 82vh 2px white, 90vw 88vh 1px white,
+    95vw 75vh 2px white;
+  animation: twinkle 8s infinite linear;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  animation: shoot 3s infinite ease-in;
+}
+
+.shooting-star:nth-child(1) {
+  top: 20%;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.shooting-star:nth-child(2) {
+  top: 35%;
+  left: -100px;
+  animation-delay: 1s;
+}
+
+.shooting-star:nth-child(3) {
+  top: 50%;
+  left: -100px;
+  animation-delay: 2s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes shoot {
+  0% {
+    transform: translateX(0) translateY(0) rotate(25deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(120vw) translateY(50vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* Additional twinkling stars with different animation timing */
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  background: white;
+  box-shadow: 8vw 12vh 2px white, 16vw 18vh 1px white, 24vw 25vh 2px white,
+    33vw 15vh 1px white, 41vw 28vh 2px white, 49vw 35vh 1px white,
+    57vw 22vh 2px white, 65vw 42vh 1px white, 73vw 28vh 2px white,
+    81vw 48vh 1px white, 89vw 32vh 2px white, 97vw 45vh 1px white,
+    3vw 68vh 2px white, 11vw 75vh 1px white, 19vw 82vh 2px white,
+    27vw 88vh 1px white, 35vw 72vh 2px white, 43vw 85vh 1px white,
+    51vw 92vh 2px white, 59vw 78vh 1px white;
+  animation: twinkle 6s infinite linear reverse;
+}
+
     </style>
     <meta name="theme-color" content="#0099ff">
 </head>
 <body>
-
+<div class="stars"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
+<div class="shooting-star"></div>
     <header>
         <div class="header-content">
 
@@ -1095,7 +1147,7 @@
                 : "None";
             openPopup(currentZone.name, `
                 <p><strong>Author:</strong> ${currentZone.author || "Unknown"}</p>
-                <p><strong>Zone ID:</strong> ${currentZone.id}</p>
+                <p><strong>ID:</strong> ${currentZone.id}</p>
                 <p><strong>Tags:</strong> ${tags}</p>
             `);
         }
@@ -1125,7 +1177,7 @@
                         </button>
                     </div>
                 </div>
-                Thanks GN-MATH Owners for the games 💖
+                Thanks GN-MATH Owners for the g@m3s 💖
             `);
         }
 
