@@ -878,13 +878,12 @@
         const zonesURL = zonesurls[Math.floor(Math.random() * zonesurls.length)];
         const coverURL = "https://cdn.jsdelivr.net/gh/freebuisness/covers@main";
         const htmlURL = "https://cdn.jsdelivr.net/gh/freebuisness/html@main";
-
         let zones = [];
         let popularityData = {};
         let currentZone = null;
         let currentZoneHtml = "";
 
-        // Default to Daylight Frutiger Aero + Sky Aqua
+        //Default to Daylight Frutiger Aero + Sky Aqua
         let favorites = JSON.parse(localStorage.getItem('gn_favorites') || '[]');
         let userSettings = JSON.parse(localStorage.getItem('gn_settings') || '{"darkMode": false, "accent": "aqua"}');
 
@@ -1177,7 +1176,6 @@
                         </button>
                     </div>
                 </div>
-                Thanks GN-MATH Owners for the g@m3s 💖
             `);
         }
 
