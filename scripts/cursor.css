@@ -1,0 +1,2 @@
+body,html,*,*::before,*::after{
+    cursor: url("https://cdn.jsdelivr.net/gh/sslightly/jmn-svgs/assets/arrow.png") 4 4, auto !important;}
